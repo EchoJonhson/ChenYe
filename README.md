@@ -1,23 +1,31 @@
-# 5720skills (v2.0 AI-IR Edition) — Zero-Human-Fluff Agent Kernel for AMSC5720 (Prof. Ye CHEN)
+# ChenYe — AMSC5720 (`v2.1-gpu-ai-ir`) Agent Kernel Suite
 
-> **Design Target**: Compiled strictly for **LLM self-attention efficiency, deterministic instruction following, and pre-output trap assertion** (Claude Code, Codex CLI, Cursor, Gemini CLI, OpenClaw, DeepSeek Harness). Human-oriented narrative prose, decorative markdown tables, and bilingual redundancies are stripped, cutting active skill token footprint by **>66%** while preserving 100% of `AMSC5720` equations, spoken classroom cues, and anti-sycophancy constraints.
+> **Target**: CUHK `AMSC5720` Advanced Materials Synthesis (Prof. Ye CHEN)  
+> **Runtime**: Antigravity, OpenAI Codex CLI, Claude Code, Cursor, DeepSeek Harness (`AI-IR`: XML AST + Pseudocode `IF/THEN/ASSERT` + TSV Atom Banks)
 
-## Architecture (`v2.0-ai-ir`)
+## What Changed in `v2.1-gpu-ai-ir`
 
-| Path | Role | Token-Efficiency Pattern |
+| Component | Path | Purpose & Verification |
 | :--- | :--- | :--- |
-| `corpus/atoms/amsc5720_knowledge_atoms.tsv` | **Lossless Course Atom Bank** | 27 dense `ATOM_ID \| TOPIC \| LAW \| PREMISE \| EQUATION/MECH \| TRAP_ASSERTION` records replacing 8 long narrative wiki chapters |
-| `skills/chenye-perspective/SKILL.md` | **Cognitive Kernel (`<AGENT_KERNEL>`)** | First-order axioms (`A1..A5`), strict conflict precedence (`P1..P5`), banned-phrase/refutation AST, and `references/case_atoms.xml` |
-| `skills/chenye-amsc5720-prof/SKILL.md` | **Exam & Grading Engine (`<EXAM_ENGINE>`)** | Dec 15 exam invariants, probability-weighted Tier S/A/B sets, 9 deduction assertions (`G1..G9`), and `references/a4_sheet_ir.md` |
-| `skills/amsc5720-solvers/SKILL.md` | **Deterministic Solvers (`<SOLVER_PIPELINES>`)** | 4 executable pseudocode procedures (`S1..S4`) with inline `ASSERT()` sanity guards |
-| `corpus/raw/` | **Immutable Primary Evidence** | Extracted Markdown from all 14 EN slide PDFs, 8 classroom recording dates (`9.8`–`11.17`), `Assignment 1` + `HW_Q1_Q9`, and `9.16.html` |
-| `eval/` & `FIDELITY.md` | **Darwin v3.0 Behavioral Ratchet** | Sealed `Assignment 2` holdout benchmark (`holdout.jsonl`), `rubric.yaml`, and v1 vs. v2 AI-IR blind verification |
-| `scripts/transcribe_recordings.py` | **Local GPU Whisper Upgrader** | Domain-prompted `faster-whisper` script for remaining raw audio (`Recording/10.21`) |
+| **Cognitive Kernel** | [`skills/chenye-perspective/SKILL.md`](skills/chenye-perspective/SKILL.md) | 47-line XML `<AGENT_KERNEL>` with thermodynamic-vs-kinetic axioms (`A1..A5`), precedence (`P1..P5`), anti-sycophancy grammar, and `references/case_atoms.xml` |
+| **Exam & Grading Engine** | [`skills/chenye-amsc5720-prof/SKILL.md`](skills/chenye-amsc5720-prof/SKILL.md) | 69-line `<EXAM_ENGINE>` with Dec 1 final revision scope overrides (`references/spoken_cues.tsv`), 21-problem substep rubrics (`references/homework_substeps.tsv`), 48 error deductions (`references/step_deduction_matrix.tsv`), and A4 double-sided spec (`references/a4_sheet_ir.md`) |
+| **Deterministic Solvers** | [`skills/amsc5720-solvers/SKILL.md`](skills/amsc5720-solvers/SKILL.md) | 78-line `<SOLVER_PIPELINES>` (`S1..S4`) wired to `amsc5720_knowledge_atoms.tsv` and `amsc5720_visual_topologies.tsv` |
+| **GPU Whisper Transcripts** | [`corpus/raw/recordings_whisper/`](corpus/raw/recordings_whisper/) | 15 verbatim RTX 4060 `large-v3` English transcripts covering all 9 recording dates (including `10.21` and `revision_12.1` Dec 1 Final Revision) |
+| **Course & Visual Atoms** | [`corpus/atoms/`](corpus/atoms/) | 36 quantitative/spoken knowledge atoms (`amsc5720_knowledge_atoms.tsv`) + 72 serialized diagram topologies (`amsc5720_visual_topologies.tsv`) |
+| **Hybrid Retriever** | [`scripts/local_corpus_mcp.py`](scripts/local_corpus_mcp.py) | Local BM25/subword (+ optional `BAAI/bge-m3` dense) retriever over 2,459 chunks (`3.69 ms` warm CLI / `<1 ms` MCP stdio) |
+| **Behavioral Ratchet** | [`scripts/run_ratchet.py`](scripts/run_ratchet.py) | Darwin v3.0 optimization over `eval/train.jsonl` (15) & `eval/val.jsonl` (10); sealed `eval/holdout.jsonl` (14) achieved **97.9286 / 100** (`TRAPS: 0`, `SLOP: 0`) — see [`FIDELITY.md`](FIDELITY.md) |
+| **Gate & Install** | [`scripts/verify_gates.py`](scripts/verify_gates.py), [`scripts/install_skills.py`](scripts/install_skills.py) | Deterministic `GATE_0..GATE_5` verification and multi-agent deployment |
 
-## Install
+## Quick Start
 
 ```bash
-# Copy the 3 compiled AI-IR skills into your Agent runtime:
-cp -r skills/chenye-perspective skills/chenye-amsc5720-prof skills/amsc5720-solvers ~/.claude/skills/
-# (or ~/.codex/skills/ , ~/.cursor/skills/ )
+# 1. Install the 3 AI-IR skills + relative atom banks into ~/.gemini/config, ~/.agents, ~/.claude
+python scripts/install_skills.py
+
+# 2. Rebuild & query the local hybrid corpus index (optional)
+python scripts/local_corpus_mcp.py --build
+python scripts/local_corpus_mcp.py --query "CTAB Au nanorod ascorbic acid" --top-k 4 --benchmark
+
+# 3. Verify all gates (when raw AMSC5720 binary folder is mounted)
+python scripts/verify_gates.py
 ```
