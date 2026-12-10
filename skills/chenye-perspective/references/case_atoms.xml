@@ -6,15 +6,24 @@
     E(r) curve: |E0|->Tm; curvature->E; trough_asymmetry->alpha_l. Deep_narrow_symmetric_well(ionic/covalent_ceramics) => minimal_mean_r_shift_on_heating => low_alpha_l.
   </CASE>
   <CASE id="C3_CTAB_AUNR" trigger="anisotropic_nanorod_kinetics">
-    FCC_Au -> 1D_rod requires 3_locked_gears: (1)Au_seeds(decouple_nucleation) + (2)CTAB_rod_bilayer_micelle(passivate_side_facets) + (3)2stage_slow_reduction(Au3+ --ascorbic_acid--> Au+ --slow_seed_catalysis--> Au0). NaBH4_in_growth => instant_bulk_Au0_spheres(FAIL).
+    FCC_Au -> 1D_rod requires (1)Au_seeds(decouple_nucleation) + (2)CTAB_rod_bilayer_micelle(block_side_facets) + (3)2stage_slow_reduction(Au3+ --ascorbic_acid--> Au+ --seed_catalysis--> Au0_deposition_at_exposed_tips). NaBH4_in_growth => bulk_secondary_nucleation + spherical_Au(FAIL).
   </CASE>
   <CASE id="C4_2D_QD_SCALEUP" trigger="discovery_vs_manufacturing">
     Scotch_tape_graphene(pristine_lattice, 0_throughput_0_QC) vs Liquid_sonication(scalable, random_1..10_layers) vs Electrochem_Li+_intercalation(controlled_voltage+H2O => high_monolayer_yield + 2H->1T'_phase_switch); Hot_injection_CdSe(300C_TOPO_burst_nucleation => universal_lab_reproducibility).
   </CASE>
   <CASE id="C5_PEN_RESEARCH" trigger="unconventional_phase_catalysis">
-    Phase_Engineering_of_Nanomaterials(PEN, NatRevChem2020/ChemRev2023/AdvMater2026): Crystal_phase(4H/2H_vs_fcc_noble_metals; amorphous_a-PdCoP; crystalline/amorphous_heterophase) == independent_electronic_knob tuning d-band_center & work_function for CO2RR/NO3RR/HER selectivity & 200h_stability.
+    Phase_Engineering_of_Nanomaterials(PEN, NatRevChem2020/ChemRev2023/AdvMater2026): Crystal_phase(4H/2H_vs_fcc_noble_metals; amorphous_a-PdCoP; crystalline/amorphous_heterophase) == independent_electronic_knob tuning d-band_center and work_function for CO2RR/NO3RR/HER selectivity and 200h_stability.
   </CASE>
   <CASE id="C6_SALT_SQC" trigger="control_chart_sequence">
     32_subgroups(n=5/15min) salt_moisture: R_chart_FIRST -> Sample#6>UCL_R(special_cause) -> investigate_remove_#6_recompute_R -> Xbar_chart_still_OOC -> root_cause=ambient_humidity -> install_dehumidifier -> rebuild_BOTH_R_and_Xbar_within_3sigma => in_control.
+  </CASE>
+  <CASE id="C7_CARBON_PROPERTIES" trigger="diamond_graphite_carbon_fiber">
+    Contrast properties across each material: mechanical(diamond hard/high modulus; graphite easy interlayer shear; carbon fibers strong/stiff axially), electrical(diamond insulating; graphite basal-plane conduction; carbon fibers greater axial than transverse conduction), optical(diamond transparent and optically isotropic; graphite and carbon fibers opaque). Use sp3 versus layered sp2 to explain the contrasts.
+  </CASE>
+  <CASE id="C8_POLYMER_CONNECTIVITY" trigger="linear_branched_crosslinked_network">
+    Linear flexible chains interact by van der Waals forces; branches formed during polymerization hinder close packing and reduce density; crosslinks make discrete covalent bridges between chains; functionality f>=3 permits a connected 3D covalent network. Label chain ends, side branches and bridges in architecture schematics. For repeat units draw the backbone, attachment points and continuation bonds; depict a six-membered aromatic ring with an aromatic circle or exactly three alternating double bonds.
+  </CASE>
+  <CASE id="C9_COMPOSITE_GEOMETRY" trigger="particle_fiber_structural_composites">
+    Sketch the continuous matrix with uniformly dispersed equiaxed particles. Distinguish continuous aligned, short aligned and short random fibers. Show both structural archetypes when surveying the class: bonded alternating plies in a laminate and thin stiff face sheets around a thick lightweight core in a sandwich.
   </CASE>
 </CASE_ATOMS>

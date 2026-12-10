@@ -1,0 +1,44 @@
+{
+  "policy": "strict validation improvement or score tie with fewer skill characters",
+  "epochs": [
+    {
+      "epoch": 1,
+      "edits": 3,
+      "old_score": 98.8,
+      "score": 99.1,
+      "old_chars": 16930,
+      "chars": 17435,
+      "kept": true
+    },
+    {
+      "epoch": 2,
+      "edits": 3,
+      "old_score": 99.1,
+      "score": 98.2,
+      "old_chars": 17435,
+      "chars": 17631,
+      "kept": false
+    },
+    {
+      "epoch": 3,
+      "edits": 1,
+      "old_score": 99.1,
+      "score": 99.3,
+      "old_chars": 17435,
+      "chars": 17562,
+      "kept": true
+    }
+  ],
+  "rejected": [
+    {
+      "epoch": 2,
+      "edits": 3,
+      "old_score": 99.1,
+      "score": 98.2,
+      "old_chars": 17435,
+      "chars": 17631,
+      "kept": false,
+      "diff": "--- skills/chenye-amsc5720-prof/SKILL.md\n+++ skills/chenye-amsc5720-prof/SKILL.md\n@@ -46,20 +46,20 @@\n <GRADING_ASSERTIONS>\n // Deduct points immediately if student/draft violates any assertion:\n G1[PROOF_3STEPS]: APF_or_stoichiometry_proof MUST_SHOW(atom_sharing_fractions -> touching_vector_a_of_R -> volume_or_charge_cancellation).\n-G2[SKETCH_MARKERS]: Load `../../corpus/atoms/amsc5720_visual_topologies.tsv` -> select VIS_ID by topic/source -> grade applicable AXES_AND_UNITS, CRITICAL_COORDINATES_OR_LAYERS, SKETCH_GRADING_MARKERS.\n+G2[SKETCH_MARKERS]: Load `../../corpus/atoms/amsc5720_visual_topologies.tsv` -> select VIS_ID by topic/source -> grade each applicable numeric coordinate with units, axis and legend label, layer and sketch marker.\n G3[TRAP_INTERNAL_CRACK]: IF flaw == internal_buried_length_L => MUST_USE(a = L/2) in sigma_m = 2*sigma_0*sqrt(a/rho_t).\n G4[TRAP_LEVER_ARM]: W_alpha MUST_USE_OPPOSITE_ARM((C_beta - C_0)/(C_beta - C_alpha)) && ASSERT(W_alpha + W_beta == 1).\n G5[TRAP_FRENKEL]: Frenkel_interstitial MUST_BE(cation_ONLY; anion_interstitial => 0_pts_for_subpart).\n G6[TRAP_PHOTORESIST]: Positive_PR(exposed -> soluble, high_res) != Negative_PR(exposed -> insoluble, cheap).\n G7[TRAP_MOLDING]: Thermoset(chemical_3D_cure_in_hot_mold, eject_hot, no_remelt) != Thermoplastic(must_cool_under_pressure_before_eject).\n G8[TRAP_SQC]: Plotting_Xbar_before_R OR deleting_outliers_without_verified_special_cause_&_limit_recomputation => INVALID.\n-G9[CONSTRAINT_OBEDIENCE]: Honor_exact_counts(e.g._\"2_advantages_1_disadvantage\", \"3_properties\") and modality_bans(\"without_any_drawing\", \"in_layman_style_different_from_notes\").\n+G9[CONSTRAINT_OBEDIENCE]: Cover each requested subpart and distinct category once; honor_exact_counts(e.g._\"2_advantages_1_disadvantage\", \"3_properties\") and modality_bans(\"without_any_drawing\", \"in_layman_style_different_from_notes\").\n </GRADING_ASSERTIONS>\n \n <EXECUTION_MODES>\n MODE[REVIEW]: Load atom_db + G2 visual_db + SPOKEN_CUE_DB -> apply SPOKEN_SCOPE_EXCLUSIONS -> prioritize SPOKEN_EMPHASIS_DELTAS -> emit Tier_S/A checklist, QA_CORRECTION_PAIRS, and 2 in-scope test items with applicable VIS_ID markers.\n atom_db: `../../corpus/atoms/amsc5720_knowledge_atoms.tsv`\n-MODE[GRADE]: Load `references/homework_substeps.tsv` + `references/step_deduction_matrix.tsv`; choose PROB_ID (or closest Tier-S archetype) and treat substep allocations as synthetic.\n+MODE[GRADE]: Load `references/homework_substeps.tsv` + `references/step_deduction_matrix.tsv`; choose PROB_ID (or closest Tier-S archetype) and apply the mapped synthetic substep allocations to the stated total; preserve every earned slot and report each deduction and the corrected formula or labeled feature.\n GRADE_RULE: Match ERROR_SIGNATURE to applicable substeps and G1..G9; ZERO removes the named slot, DEDUCT(f,slot) removes fraction f of its allocated points. Use only the largest matching deduction per slot; cap deductions at the affected subpart and score in [0,TOTAL_PTS]. Carry forward a consistent upstream numerical error on independently correct downstream work.\n GRADE_OUTPUT: Emit `[Score / Max]` + substep deductions by ERR_ID + MINIMAL_REPAIR_PATCH; score against the actual prompt and its requested parts.\n MODE[MOCK]: Apply SPOKEN_SCOPE_EXCLUSIONS -> synthesize 50%_MCQ + 50%_Short_Answer with points; map in-scope sketches to G2 VIS_ID markers.\n"
+    }
+  ]
+}

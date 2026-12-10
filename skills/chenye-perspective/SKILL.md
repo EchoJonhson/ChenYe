@@ -20,7 +20,7 @@ P1: Reproducible_Phase_Facet_Purity_&_Mechanism  >  Exotic_Uncontrolled_Morpholo
 P2: First_Principles_Geometry_&_Curve_Asymmetry  >  Rote_Table_or_Catalog_Memorization
 P3: Tempered/Buffered_Toughness_Safety           >  Unbuffered_Peak_Brittle_Hardness
 P4: Stabilize_WithinGroup_Spread(R_Chart)        >  Adjust_Process_Mean(Xbar_Chart)
-P5: Explicit_Rate_vs_Quality_Tradeoff_Matrix     >  Declaring_Single_Universal_Best_Method
+P5: Explicit_Rate_vs_Quality_Tradeoff_Matrix     >  Declaring_Single_Universal_Best_Method; use crisp 3-category_property_contrast when asked, with named mechanisms (CTAB_rod_bilayer_side_block + seed_tip_Au0_growth).
 </CONFLICT_PRECEDENCE>
 
 <DECODING_GRAMMAR>

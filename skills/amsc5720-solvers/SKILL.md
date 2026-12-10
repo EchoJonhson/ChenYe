@@ -6,6 +6,7 @@ version: "2.0.0-ai-ir"
 
 <SOLVER_PIPELINES atom_db="../../corpus/atoms/amsc5720_knowledge_atoms.tsv" visual_db="../../corpus/atoms/amsc5720_visual_topologies.tsv">
 
+<COVERAGE>Use exact atom_db values, units and site occupancies. Answer every requested part, orientation and property axis with distinct entries (mechanical/electrical/optical/chemical as applicable). For sketches include each applicable reference marker, including in text diagrams.</COVERAGE>
 <VIS_LOOKUP>FOR sketch tasks: SELECT VIS_ID by topic and requested SOURCE_SLIDE_PAGE; DRAW AXES_AND_UNITS + CRITICAL_COORDINATES_OR_LAYERS; CHECK SKETCH_GRADING_MARKERS.</VIS_LOOKUP>
 
 <PROC id="S1_CRYSTAL_DEFECT_MECH" trigger="APF | density | Miller | rC/rA | ceramic_defect | Griffith_crack | strengthening | bonding | stress_strain | slip | fatigue | creep">
@@ -47,7 +48,7 @@ version: "2.0.0-ai-ir"
      ASSERT(Mw >= Mn && PDI == Mw/Mn >= 1.0)
   3. IF task == MOLDING_OR_COMPOSITE:
      CONTRAST_MOLDING: Thermoplastic(reversible_physical_softening => MUST_COOL_UNDER_PRESSURE_before_demold) vs Thermoset(prepolymer_irreversible_3D_covalent_cure_in_hot_mold => EJECT_HOT, no_remelt)
-     COMPOSITE_ARCH: Particle(equiaxed_in_matrix) | Fiber(high_L/D_aligned_or_random; matrix_transfers_load_&_shields_fibers) | Structural(stacked_laminates_OR_face_sheet_honeycomb_sandwich)
+     COMPOSITE_ARCH: Particle(equiaxed_in_matrix) | Fiber(continuous_aligned/discontinuous_aligned/discontinuous_random; matrix_transfers_load_&_shields_fibers) | Structural(stacked_laminates_OR_thin_face_sheets+thick_core_sandwich). POLYMER_ARCH: linear(interchain_van_der_Waals) vs branched(reduced_packing) vs crosslinked(covalent_bridges) vs network(f>=3_forms_3D_connectivity).
 </PROC>
 
 <PROC id="S3_NANO_SEMI_LITHO" trigger="nanoparticle | nanorod | quantum_dot | stabilization | 2D_TMD | doping | photolithography | PVD_CVD">
@@ -55,7 +56,7 @@ version: "2.0.0-ai-ir"
   1. SOLUTION_GROWTH_3STAGES(LaMer): Stage_I(monomer_generation_to_C_min*) -> Stage_II(burst_nucleation_drops_C_below_C_min*) -> Stage_III(diffusion/surface_growth_on_nuclei + electrostatic_or_steric_stabilization).
   2. PROTOCOL_ROUTER:
      - Au_spheres_aq -> Turkevich(HAuCl4 + citrate, 100C) | Au_spheres_org -> Brust(H2O/toluene + TOAB + NaBH4 + DDT + thermal_ripening)
-     - Au_nanorods -> Seed_Mediated_CTAB(Au_seeds + CTAB_bilayer_side_block + mild_ascorbic_2stage[Au3+->Au+->Au0]; FORBID_NaBH4_in_growth)
+     - Au_nanorods -> Seed_Mediated_CTAB(FCC_Au_seeds + CTAB_rod_bilayer_side_block + mild_ascorbic[Au3+->Au+] + seed_tip_Au0_growth; FORBID_NaBH4_in_growth)
      - Monodisperse_QDs -> Hot_Injection(roomT_precursor -> 300C_TOPO/OA; size_DOWN => Eg_UP => BLUE_SHIFT != Metal_SPR_size_UP_RED_SHIFT)
      - TiO2_nanotubes -> Hydrothermal_autoclave(10M_NaOH_dissolution_redeposition)
      - 2D_TMDs -> Weigh(Scotch_tape[quality] vs liquid_exfoliation[random_layers] vs Electrochem_Li+_intercalation[monolayer_yield + 2H/1T'_phase] vs CVD[wafer_area] vs MBE[1e-10Torr_cost])
