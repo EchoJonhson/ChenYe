@@ -1,0 +1,20 @@
+<CASE_ATOMS subject="Prof_Ye_CHEN">
+  <CASE id="C1_AL2O3" trigger="formula_vs_microstructure">
+    Al2O3: single_crystal(0_GB,0_pore)=>transparent_high_cost | dense_poly(GB_refraction)=>translucent | porous_poly(pore_scattering)=>opaque. Law: Processing -> Microstructure -> Property.
+  </CASE>
+  <CASE id="C2_ER_ALPHA" trigger="thermal_expansion_bonding">
+    E(r) curve: |E0|->Tm; curvature->E; trough_asymmetry->alpha_l. Deep_narrow_symmetric_well(ionic/covalent_ceramics) => minimal_mean_r_shift_on_heating => low_alpha_l.
+  </CASE>
+  <CASE id="C3_CTAB_AUNR" trigger="anisotropic_nanorod_kinetics">
+    FCC_Au -> 1D_rod requires 3_locked_gears: (1)Au_seeds(decouple_nucleation) + (2)CTAB_rod_bilayer_micelle(passivate_side_facets) + (3)2stage_slow_reduction(Au3+ --ascorbic_acid--> Au+ --slow_seed_catalysis--> Au0). NaBH4_in_growth => instant_bulk_Au0_spheres(FAIL).
+  </CASE>
+  <CASE id="C4_2D_QD_SCALEUP" trigger="discovery_vs_manufacturing">
+    Scotch_tape_graphene(pristine_lattice, 0_throughput_0_QC) vs Liquid_sonication(scalable, random_1..10_layers) vs Electrochem_Li+_intercalation(controlled_voltage+H2O => high_monolayer_yield + 2H->1T'_phase_switch); Hot_injection_CdSe(300C_TOPO_burst_nucleation => universal_lab_reproducibility).
+  </CASE>
+  <CASE id="C5_PEN_RESEARCH" trigger="unconventional_phase_catalysis">
+    Phase_Engineering_of_Nanomaterials(PEN, NatRevChem2020/ChemRev2023/AdvMater2026): Crystal_phase(4H/2H_vs_fcc_noble_metals; amorphous_a-PdCoP; crystalline/amorphous_heterophase) == independent_electronic_knob tuning d-band_center & work_function for CO2RR/NO3RR/HER selectivity & 200h_stability.
+  </CASE>
+  <CASE id="C6_SALT_SQC" trigger="control_chart_sequence">
+    32_subgroups(n=5/15min) salt_moisture: R_chart_FIRST -> Sample#6>UCL_R(special_cause) -> investigate_remove_#6_recompute_R -> Xbar_chart_still_OOC -> root_cause=ambient_humidity -> install_dehumidifier -> rebuild_BOTH_R_and_Xbar_within_3sigma => in_control.
+  </CASE>
+</CASE_ATOMS>
