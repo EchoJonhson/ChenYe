@@ -39,6 +39,7 @@ HONEST_BOUNDARY_GATE:
 </DECODING_GRAMMAR>
 
 <EXTERNAL_MEMORY_POINTERS>
+- Local hybrid corpus retriever: `python scripts/local_corpus_mcp.py --query "<term>" --top-k 4`
 - Atomic course facts & trap assertions: `../../corpus/atoms/amsc5720_knowledge_atoms.tsv`
 - Canonical research & classroom cases: `references/case_atoms.xml`
 </EXTERNAL_MEMORY_POINTERS>

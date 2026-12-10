@@ -50,6 +50,22 @@ AMSC5720_DOMAIN_PROMPT = (
 )
 
 EXT_PRIORITY = {".mp3": 0, ".flac": 1, ".m4a": 2, ".mp4": 3, ".wav": 4}
+TAG_ORDER = {
+    "10.21": 0,
+    "revision_12.1": 1,
+    "11.17": 2,
+    "11.10": 3,
+    "11.3": 4,
+    "10.6": 5,
+    "9.29": 6,
+    "9.22": 7,
+    "9.16": 8,
+    "9.8": 9,
+}
+
+
+def _tag_for(p: Path) -> str:
+    return "revision_12.1" if "revision" in p.stem.lower() else p.parent.name
 
 
 def _decode_audio_ffmpeg(media_path: Path, sample_rate: int = 16000) -> np.ndarray:
@@ -83,16 +99,11 @@ def _collect_media(audio_dir: Path, extra_media: list[Path]) -> list[Path]:
 
     by_key: dict[tuple[str, str], Path] = {}
     for p in sorted(raw_files, key=lambda x: (EXT_PRIORITY.get(x.suffix.lower(), 99), str(x))):
-        key = (p.parent.name, p.stem)
+        key = (_tag_for(p), p.stem)
         if key not in by_key:
             by_key[key] = p
 
-    def sort_key(p: Path):
-        tag = p.parent.name
-        is_priority = 0 if ("10.21" in tag or "revision" in p.stem.lower()) else 1
-        return (is_priority, tag, p.name)
-
-    return sorted(by_key.values(), key=sort_key)
+    return sorted(by_key.values(), key=lambda p: (TAG_ORDER.get(_tag_for(p), 99), _tag_for(p), p.name))
 
 
 def main():
@@ -102,7 +113,9 @@ def main():
     parser.add_argument("--out-dir", type=Path, default=Path("corpus/raw/recordings_whisper"), help="Output Markdown directory")
     parser.add_argument("--model", type=str, default="large-v3", help="faster-whisper model name")
     parser.add_argument("--device", type=str, default="auto", help="cuda, cpu, or auto")
+    parser.add_argument("--compute-type", type=str, default="auto", help="int8_float16, float16, int8, or auto")
     parser.add_argument("--batch-size", type=int, default=8, help="Batched inference batch size on CUDA")
+    parser.add_argument("--beam-size", type=int, default=2, help="Beam size (2 avoids WDDM VRAM spillover on 8GB GPUs)")
     parser.add_argument("--hf-home", type=str, default=r"E:\.cache_amsc5720_gpu\hf", help="HF cache dir")
     parser.add_argument("--overwrite", action="store_true", help="Re-transcribe even if output .md exists")
     args = parser.parse_args()
@@ -126,15 +139,30 @@ def main():
             device = "cuda" if ctranslate2.get_cuda_device_count() > 0 else "cpu"
         except Exception:
             device = "cpu"
-    compute_type = "float16" if device == "cuda" else "int8"
 
-    print(f"[INIT] Loading model={args.model} device={device} compute_type={compute_type}", flush=True)
-    try:
-        model = WhisperModel(args.model, device=device, compute_type=compute_type, local_files_only=True)
-    except Exception:
-        model = WhisperModel(args.model, device=device, compute_type=compute_type)
+    if args.compute_type == "auto":
+        compute_candidates = ["int8_float16", "float16"] if device == "cuda" else ["int8"]
+    else:
+        compute_candidates = [args.compute_type]
+
+    model = None
+    used_ct = None
+    for ct in compute_candidates:
+        try:
+            print(f"[INIT] Loading model={args.model} device={device} compute_type={ct}", flush=True)
+            try:
+                model = WhisperModel(args.model, device=device, compute_type=ct, local_files_only=True)
+            except Exception:
+                model = WhisperModel(args.model, device=device, compute_type=ct)
+            used_ct = ct
+            break
+        except Exception as exc:
+            print(f"[WARN] compute_type={ct} failed: {exc}", flush=True)
+    if model is None:
+        raise SystemExit("Failed to load WhisperModel")
 
     batched = BatchedInferencePipeline(model=model) if (BatchedInferencePipeline and device == "cuda" and args.batch_size > 1) else None
+    print(f"[READY] compute_type={used_ct} batched={batched is not None} batch_size={args.batch_size} beam_size={args.beam_size}", flush=True)
 
     media_files = _collect_media(args.audio_dir, args.extra_media)
     if not media_files:
@@ -142,33 +170,38 @@ def main():
         return
 
     print(f"[QUEUE] {len(media_files)} media files queued", flush=True)
-    for media in media_files:
-        date_tag = "revision_12.1" if "revision" in media.stem.lower() else media.parent.name
+    for idx, media in enumerate(media_files, start=1):
+        date_tag = _tag_for(media)
         safe_stem = media.stem.replace(" ", "_")
         out_md = args.out_dir / f"whisper_{date_tag}_{safe_stem}.md"
         if out_md.exists() and out_md.stat().st_size > 200 and not args.overwrite:
-            print(f"[EXISTS] {out_md.name}, skipping", flush=True)
+            print(f"[EXISTS {idx}/{len(media_files)}] {out_md.name}, skipping", flush=True)
             continue
 
         t0 = time.time()
-        print(f"[DECODING+TRANSCRIBING] {date_tag}/{media.name} ...", flush=True)
+        print(f"[DECODING+TRANSCRIBING {idx}/{len(media_files)}] {date_tag}/{media.name} ...", flush=True)
         audio_arr = _decode_audio_ffmpeg(media)
+        dur_hint = round(len(audio_arr) / 16000.0, 1)
+        print(f"[DECODED] {out_md.name} audio_sec={dur_hint}s", flush=True)
+
         if batched is not None:
             segments, info = batched.transcribe(
                 audio_arr,
                 batch_size=args.batch_size,
+                beam_size=args.beam_size,
                 initial_prompt=AMSC5720_DOMAIN_PROMPT,
                 vad_filter=True,
             )
         else:
             segments, info = model.transcribe(
                 audio_arr,
-                beam_size=5,
+                beam_size=args.beam_size,
                 initial_prompt=AMSC5720_DOMAIN_PROMPT,
                 vad_filter=True,
             )
 
-        lines = [
+        part_md = out_md.with_suffix(".part.md")
+        header = [
             "---",
             f'source_file: "{date_tag}/{media.name}"',
             f'date_tag: "{date_tag}"',
@@ -179,14 +212,26 @@ def main():
             f"# Verbatim Whisper Transcript ({date_tag}) — {media.stem}",
             "",
         ]
-        for seg in segments:
-            mm, ss = divmod(int(seg.start), 60)
-            hh, mm = divmod(mm, 60)
-            txt = seg.text.strip()
-            if txt:
-                lines.append(f"[{hh:02d}:{mm:02d}:{ss:02d}] {txt}")
-        out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        print(f"[DONE] Saved {out_md.name} ({round(time.time() - t0, 1)}s, lang={info.language}, dur={round(info.duration,1)}s)", flush=True)
+        seg_count = 0
+        last_hb = time.time()
+        with part_md.open("w", encoding="utf-8") as fp:
+            fp.write("\n".join(header) + "\n")
+            for seg in segments:
+                txt = seg.text.strip()
+                if not txt:
+                    continue
+                mm, ss = divmod(int(seg.start), 60)
+                hh, mm = divmod(mm, 60)
+                fp.write(f"[{hh:02d}:{mm:02d}:{ss:02d}] {txt}\n")
+                seg_count += 1
+                if seg_count % 25 == 0:
+                    fp.flush()
+                now = time.time()
+                if now - last_hb >= 60:
+                    print(f"[PROGRESS] {out_md.name}: segs={seg_count} at_audio={hh:02d}:{mm:02d}:{ss:02d} elapsed={round(now-t0,1)}s", flush=True)
+                    last_hb = now
+        part_md.replace(out_md)
+        print(f"[DONE {idx}/{len(media_files)}] {out_md.name} (segs={seg_count}, elapsed={round(time.time() - t0, 1)}s, lang={info.language}, dur={round(info.duration,1)}s)", flush=True)
 
 
 if __name__ == "__main__":

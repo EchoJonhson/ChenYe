@@ -1,0 +1,49 @@
+ERR_ID	QUESTION_ARCHETYPE	ERROR_SIGNATURE	FRACTIONAL_DEDUCTION_RULE	MINIMAL_REPAIR_PATCH
+ERR_01	HCP_APF	HCP corner contribution 1/8	ZERO(atom_count)	Use 12×1/6+2×1/2+3=6.
+ERR_02	HCP_APF	Missing derivation of ideal c/a	ZERO(centroid_geometry_c_over_a)	Show (c/2)²+(a/√3)²=a² and c/a=√(8/3).
+ERR_03	CUBIC_APF_DENSITY	Converts nm³ to cm³ by 10^-7 or reverses exponent	ZERO(units_and_density)	Multiply nm³ by 10^-21 to obtain cm³.
+ERR_04	MILLER_DIRECTION_PLANE	Negative plane placed on wrong lattice sites using unshifted origin	ZERO(shifted_origin_or_equivalent_construction); HW1_Q02 ZERO(negative_1bar11_vertices_or_equivalent_origin)	Translate origin to (0,1,0) for the depicted (1 −1 1) construction or use an equivalent plane equation.
+ERR_05	MILLER_DIRECTION_PLANE	Uses [uvw] for plane, (hkl) for direction, or omits overbar on negative index	DEDUCT(0.5,appropriate notation substep); HW1_Q02 DEDUCT(0.5,axes_and_plane_labels)	Use (hkl) for plane and [uvw] for direction; mark each negative index.
+ERR_06	NACL_STOICHIOMETRY	Na⁺ placed at tetrahedral sites	ZERO(Na_edge_body_octahedral_sites)	Place Na⁺ on edge and body octahedral sites of Cl⁻ FCC.
+ERR_07	CERAMIC_STRUCTURE	Predicts CaF2 or Fe2O3 by ratio alone	ZERO(affected charge_stoichiometry)	Balance Ca²⁺:F⁻=1:2 or Fe³⁺:O²⁻=2:3 before assigning sites.
+ERR_08	CERAMIC_STRUCTURE	Predicts structure by charge alone or inverts r_C/r_A	ZERO(affected radius_ratio)	Use 0.100/0.133≈0.752 for CaF2; 0.069/0.140≈0.493 for Fe2O3.
+ERR_09	SODA_PACKAGING	Missing entries or exceeds exact two pros and one con per material	ZERO(missing slots); DEDUCT(0.5,affected material subtotal) for excess items	Select two distinct advantages and one disadvantage for each material.
+ERR_10	SODA_PACKAGING	Denies PET gas permeability or assumes acid cannot attack unlined Al	ZERO(affected con if unsupported)	State PET CO2 loss or acidic beverage attack on Al mitigated by the inner liner.
+ERR_11	POINT_DEFECTS	Uses °C in N_v activation factor or leaves T unit undefined when evaluating	ZERO(vacancy_explanation temperature calculation)	Use absolute T in N_v=N exp(−Q_v/(k_B T)).
+ERR_12	POINT_DEFECTS	Edge Burgers vector parallel to dislocation line	ZERO(edge_explanation)	Draw b perpendicular to the edge dislocation line.
+ERR_13	POINT_DEFECTS	Frenkel interstitial is an anion	ZERO(Frenkel subpart)	Draw one cation vacancy and the displaced cation at an interstitial site.
+ERR_14	POINT_DEFECTS	Fe1-xO has one Fe³⁺ per Fe vacancy	ZERO(Fe_charge_balance_explanation)	Replace three Fe²⁺ with two Fe³⁺ and one Fe vacancy.
+ERR_15	GRIFFITH	Uses full buried-crack length 2a under square root	ZERO(internal_half_length_a)	Set a=L/2 and substitute it into σ_m≈2σ0√(a/ρ_t).
+ERR_16	TENSILE_SKETCH	Labels fracture as onset of necking or maximum engineering stress	DEDUCT(0.5,necking marker)	Mark TS at peak M with onset of necking and fracture at end F.
+ERR_17	FATIGUE_SKETCH	Draws horizontal endurance-limit plateau for Al alloy	ZERO(Al curve marker)	Draw continuously declining S–N curve; specify fatigue strength at a chosen N.
+ERR_18	STRENGTHENING	Chooses cold work or precipitation alone for simultaneous strength and toughness	ZERO(strength_and_toughness_selection)	Select grain refinement and explain grain-boundary impediment to slip/crack propagation.
+ERR_19	PHASE_LEVER_RULE	Uses equilibrium lever rule for an expressly diffusionless quench	ZERO(equilibrium-derived fraction steps)	Follow the stated non-equilibrium transformation and use tie lines only where equilibrium is assumed.
+ERR_20	PHASE_LEVER_RULE	Assigns each phase its adjacent lever arm	ZERO(opposite_arms)	Use Wα=(Cβ−C0)/(Cβ−Cα) and Wβ=(C0−Cα)/(Cβ−Cα).
+ERR_21	PHASE_LEVER_RULE	Omits or fails mass fraction sum check	ZERO(fraction_sum)	Check Wα+Wβ=1 and each fraction is within [0,1].
+ERR_22	PHASE_REACTIONS	Calls Cu-Ag liquid reaction eutectoid	ZERO(eutectic_label_and_reaction)	Label L(71.9)→α(8.0)+β(91.2) at 779 °C as eutectic.
+ERR_23	PHASE_REACTIONS	Calls Fe-C γ decomposition eutectic or swaps invariant coordinates	ZERO(affected reaction marker)	Label γ→α+Fe3C at 0.76 wt% C, 727 °C; L→γ+Fe3C at 4.30 wt% C, 1147 °C.
+ERR_24	PRECIPITATION_HARDENING	Omits T0, rapid T1 quench, or T2 aging hold	ZERO(each omitted or incorrect stage)	Sketch T0 solution hold→rapid quench to T1→reheat and hold T2 below solvus.
+ERR_25	PRECIPITATION_HARDENING	Claims indefinitely increasing strength or omits overaging when asked	ZERO(overaging_coarsening if allocated)	State that excessive aging coarsens precipitates and reduces peak strength.
+ERR_26	LAYMAN_PROCESS	Copies lecture wording verbatim	ZERO(own_plain_words for affected process)	Rewrite the operation in plain original language and retain the mechanism.
+ERR_27	LAYMAN_PROCESS	Includes a drawing where explicitly prohibited	ZERO(own_plain_words for affected process)	Remove the drawing and explain the mechanism in words.
+ERR_28	GLASS_TEMPERING	Labels surface tension and core compression	ZERO(surface_compression_core_tension)	Redraw surface compression and core tension after the interior cools.
+ERR_29	GLASS_CERAMIC	Combines nucleation and growth into one hold	DEDUCT(0.5,two-stage heat-treatment marker)	Draw lower-temperature nucleation followed by higher-temperature crystal growth.
+ERR_30	POLYMER_REPEAT	PE drawn with a single CH2 where monomer-derived repeat is requested	ZERO(PE repeat)	Draw bracketed –CH2–CH2– with continuation bonds.
+ERR_31	POLYMER_REPEAT	PET lacks ester carbonyl or aromatic terephthalate	ZERO(PET repeat)	Draw –O–CH2–CH2–O–C(=O)–p-C6H4–C(=O)–.
+ERR_32	POLYMER_MOLAR_MASS	Swaps Mn and Mw definitions	ZERO(affected definition steps)	Use ΣM_i/N and ΣM_i²/ΣM_i for discrete Mn and Mw respectively.
+ERR_33	POLYMER_MOLAR_MASS	Accepts PDI<1	ZERO(PDI_check if allocated)	Recompute Mw/Mn and verify Mw≥Mn for positive masses.
+ERR_34	POLYMER_MOLDING	Requires cooling a cured thermoset under pressure or says it remelts	ZERO(thermoset_cure_and_hot_demold)	State irreversible hot-mold cure followed by hot demolding.
+ERR_35	POLYMER_MOLDING	Ejects thermoplastic hot without setting shape	ZERO(thermoplastic_cool_under_pressure)	Cool thermoplastic under pressure before opening the mold.
+ERR_36	COMPOSITE_ARCHITECTURE	Omits fiber-reinforced matrix role when explanation is requested	ZERO(matrix role if allocated)	State matrix transfers loads to fibers and protects them; label continuous matrix and fibers.
+ERR_37	AUNR_GROWTH	NaBH4 used in CTAB rod growth stage	ZERO(rod growth chemistry)	Separate seed preparation; show mild ascorbate-mediated Au(III)→Au(I)→Au(0) growth.
+ERR_38	COLLOID_STABILIZATION	Swaps or conflates charge and steric sensitivities	ZERO(affected sensitivity marker)	Charge is pH/ionic-strength sensitive; steric depends on solvent and temperature.
+ERR_39	SIZE_OPTICS	Applies metal SPR redshift trend to smaller QDs	ZERO(affected shift marker)	Smaller QDs widen E_g and blue-shift; larger metal particles can red-shift SPR.
+ERR_40	LITHOGRAPHY_LIFTOFF	Reverses positive and negative resist solubility	ZERO(developer_and_openings)	Positive resist exposed regions dissolve; negative resist exposed regions remain.
+ERR_41	LITHOGRAPHY_LIFTOFF	Strips resist while leaving blanket metal above it	ZERO(lift_off_and_final_pattern)	Dissolve PR with its overlying metal and retain metal deposited directly on Si.
+ERR_42	LITHOGRAPHY_RESOLUTION	Reverses or omits wavelength/NA dependence	ZERO(Rayleigh trade-off marker)	State CD=k1λ/NA; decrease λ or increase NA to reduce CD.
+ERR_43	SQC_SEQUENCE	Plots or validates Xbar before dispersion chart	ZERO(R_before_Xbar)	Validate R first because its estimate determines Xbar limits.
+ERR_44	SQC_SEQUENCE	Drops Sample #6 or other OOC points without verified and addressed cause	ZERO(special_cause_remediation)	Investigate and address the physical cause before removing an affected baseline point.
+ERR_45	SQC_SEQUENCE	Keeps old limits after remediation or claims control with only one chart passing	ZERO(recomputed_limits and/or both_charts_in_control as applicable)	Recompute limits for the applicable data and check both R and Xbar.
+ERR_46	QC_CHART_ID	Confuses a time trace without control limits with control chart	ZERO(misidentified Run or Control slot)	Run has time order without control limits; control has UCL, center and LCL.
+ERR_47	QC_CHART_ID	Confuses ranked defects plus cumulative curve with frequency bins	ZERO(misidentified Pareto or Histogram slot)	Pareto orders categories and accumulates percentages; histogram bins numeric observations.
+ERR_48	COUNT_DISTRIBUTIONS	Applies Poisson to any binomial count irrespective of n and p	ZERO(distribution selection marker)	Use Binomial for n independent Bernoulli trials; use Poisson approximation when n is large and p is small, λ=np.

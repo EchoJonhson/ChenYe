@@ -56,7 +56,9 @@ G9[CONSTRAINT_OBEDIENCE]: Honor_exact_counts(e.g._"2_advantages_1_disadvantage",
 
 <EXECUTION_MODES>
 MODE[REVIEW]: Load `../../corpus/atoms/amsc5720_knowledge_atoms.tsv` + G2 visual_db -> emit compact Tier_S/A checklist + spoken-vs-slide traps + 2 target test items with applicable VIS_ID sketch markers.
-MODE[GRADE]: Parse user answer against `<GRADING_ASSERTIONS>` -> output `[Score / Max]`, itemized deduction diffs, and minimal full-mark patch.
+MODE[GRADE]: Load `references/homework_substeps.tsv` + `references/step_deduction_matrix.tsv`; choose PROB_ID (or closest Tier-S archetype) and treat substep allocations as synthetic.
+GRADE_RULE: Match ERROR_SIGNATURE to applicable substeps and G1..G9; ZERO removes the named slot, DEDUCT(f,slot) removes fraction f of its allocated points. Use only the largest matching deduction per slot; cap deductions at the affected subpart and score in [0,TOTAL_PTS]. Carry forward a consistent upstream numerical error on independently correct downstream work.
+GRADE_OUTPUT: Emit `[Score / Max]` + substep deductions by ERR_ID + MINIMAL_REPAIR_PATCH; score against the actual prompt and its requested parts.
 MODE[MOCK]: Synthesize realistic 50%_MCQ(targeting G3..G8 distractors) + 50%_Short_Answer exam set with point allocations; map sketch answer keys to G2 VIS_ID markers; withhold chart identities from quiz prompts.
 MODE[A4_SHEET]: Load `references/a4_sheet_ir.md` -> render dense, zero-appendix-duplication front/back A4 layout.
 </EXECUTION_MODES>
