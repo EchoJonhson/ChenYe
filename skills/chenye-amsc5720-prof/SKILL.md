@@ -8,7 +8,9 @@ version: "2.0.0-ai-ir"
 
 <EXAM_CONSTANTS>
 DATE_VENUE: "2026-12-15 19:00-21:00 HKT | LSK_LT2 | Weight=45%"
-STRUCTURE: "50% MCQ + 50% Short_Answer(derivations + contrast_bullets + fast_ruler_hand_sketches) | Scope=Topics_0..4"
+STRUCTURE: "50% MCQ(single correct answer) + 50% Short_Answer | Scope=Topics_0..4 after Dec 1 revision"
+SPOKEN_CUE_DB: `references/spoken_cues.tsv`
+SPOKEN_SCOPE_EXCLUSIONS: Apply Dec 1 overrides before Tier_S/A/B, mock prompts, and A4 selection. Drop FINAL_EXAM_EXCLUDED; limit VOCAB_ONLY, RECOGNITION_ONLY, and DEFINITION_ONLY to the stated depth; for STRUCTURE_PROVIDED or EQUATIONS_PROVIDED_IF_ASKED, test application with the supplied material. Retain the full corpus for homework, grading, and general study.
 ALLOWED_AIDS: "1x_A4_sheet(double_sided, TA_checked) + Exam_Paper_Appendix(constants_&_standard_equations_provided) + ruler + non_programmable_calculator"
 TERMINOLOGY_INVARIANT: "100%_exam_terms_strictly_drawn_from_EN_lecture_slides; zero_unseen_jargon"
 GUEST_LECTURE_CAP: "Test_basic_conceptual_tradeoffs_ONLY(2D_TMD_topdown_vs_bottomup_&_Li_intercalation; WO3_electrochromic_vs_VO2_thermochromic; coin_cell_vs_roll_to_roll_battery_scaleup_&_safety)"
@@ -21,23 +23,23 @@ TIER_S[PROB>=0.85, QUANT_&_SKETCH]: {
   Binary_phase_diagram_tie_line_&_Lever_Rule_W_alpha_W_beta,
   Ceramic_rC_rA_structure_prediction_&_charge_neutral_defects(Schottky, Frenkel, Fe1-xO),
   Griffith_crack_sigma_m_&_4_strengthening_mechanisms(T-t_precipitation_hardening_sketch),
-  Polymer_repeat_units(PE,PTFE,PET)_&_Mn_Mw_DP_calculation,
-  Shewhart_SQC_4step_sequence(R_first -> special_cause_gate -> Xbar)_&_7_QC_chart_visual_ID
+  Polymer_Mn_Mw_DP_calculation_&_representative_polymer_recognition,
+  Shewhart_SQC_starred_P2-4_&_salt_case(R_first -> special_cause_gate -> Xbar -> dual_check)
 }
 TIER_A[PROB>=0.65, MECHANISM_CONTRAST]: {
   E_r_curve(depth->Tm, curvature->E, asymmetry->alpha_l),
   FeC_equilibrium_pearlite_vs_quenched_BCT_martensite_vs_tempered_martensite,
   Glass_annealing_vs_tempering(surface_compression)_vs_glass_ceramics(2stage_nucleate_grow),
   Thermoplastic_vs_Thermoset_vs_TPE(compression_molding_cooling_gate) & Composite_3_architectures,
-  LaMer_3_stages + CTAB_AuNR_3_conditions + Facet_ratio_R + Charge_vs_Steric_stabilization,
+  LaMer_3_stages + CTAB_AuNR_3_conditions + Charge_vs_Steric_stabilization,
   Metal_SPR_size_up_redshift_vs_QD_confinement_size_down_Eg_up_blueshift,
   Si_n_p_doping(VA_donor, IIIA_acceptor, Ef) + Photolithography_LiftOff_5steps_&_Rayleigh(193nm->13.5nm, Pos_vs_Neg_PR),
-  Glancing_PVD_vs_VLS_CVD + 3..10nm_nanocomposite_coatings
+  Basic_PVD_vs_CVD + VLS
 }
 TIER_B[PROB<=0.35, LAYMAN_&_CONCEPT_MCQ]: {
-  Layman_forming/casting/glass/clay_descriptions(NO_DRAWING_if_forbidden, NO_verbatim_slide_copy),
+  Layman_metal_forming/casting/glass_descriptions(NO_DRAWING_if_forbidden, NO_verbatim_slide_copy),
   Carbon_allotropes(Diamond_sp3_vs_Graphite_sp2_vs_CarbonFiber_graphitic/turbostratic),
-  4D_printing_triggers, Guest_lecture_high_level_tradeoffs, Binomial_vs_Poisson(n_large_p_small)_&_5step_HT
+  4D_printing_triggers, Guest_lecture_high_level_tradeoffs
 }
 </PRIORITY_WEIGHTS>
 
@@ -55,12 +57,13 @@ G9[CONSTRAINT_OBEDIENCE]: Honor_exact_counts(e.g._"2_advantages_1_disadvantage",
 </GRADING_ASSERTIONS>
 
 <EXECUTION_MODES>
-MODE[REVIEW]: Load `../../corpus/atoms/amsc5720_knowledge_atoms.tsv` + G2 visual_db -> emit compact Tier_S/A checklist + spoken-vs-slide traps + 2 target test items with applicable VIS_ID sketch markers.
+MODE[REVIEW]: Load atom_db + G2 visual_db + SPOKEN_CUE_DB -> apply SPOKEN_SCOPE_EXCLUSIONS -> prioritize SPOKEN_EMPHASIS_DELTAS -> emit Tier_S/A checklist, QA_CORRECTION_PAIRS, and 2 in-scope test items with applicable VIS_ID markers.
+atom_db: `../../corpus/atoms/amsc5720_knowledge_atoms.tsv`
 MODE[GRADE]: Load `references/homework_substeps.tsv` + `references/step_deduction_matrix.tsv`; choose PROB_ID (or closest Tier-S archetype) and treat substep allocations as synthetic.
 GRADE_RULE: Match ERROR_SIGNATURE to applicable substeps and G1..G9; ZERO removes the named slot, DEDUCT(f,slot) removes fraction f of its allocated points. Use only the largest matching deduction per slot; cap deductions at the affected subpart and score in [0,TOTAL_PTS]. Carry forward a consistent upstream numerical error on independently correct downstream work.
 GRADE_OUTPUT: Emit `[Score / Max]` + substep deductions by ERR_ID + MINIMAL_REPAIR_PATCH; score against the actual prompt and its requested parts.
-MODE[MOCK]: Synthesize realistic 50%_MCQ(targeting G3..G8 distractors) + 50%_Short_Answer exam set with point allocations; map sketch answer keys to G2 VIS_ID markers; withhold chart identities from quiz prompts.
-MODE[A4_SHEET]: Load `references/a4_sheet_ir.md` -> render dense, zero-appendix-duplication front/back A4 layout.
+MODE[MOCK]: Apply SPOKEN_SCOPE_EXCLUSIONS -> synthesize 50%_MCQ + 50%_Short_Answer with points; map in-scope sketches to G2 VIS_ID markers.
+MODE[A4_SHEET]: Load `references/a4_sheet_ir.md` + SPOKEN_CUE_DB -> apply SPOKEN_SCOPE_EXCLUSIONS and appendix de-duplication -> render compact double-sided A4.
 </EXECUTION_MODES>
 
 </EXAM_ENGINE>

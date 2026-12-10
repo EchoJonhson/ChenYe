@@ -85,7 +85,13 @@ def _decode_audio_ffmpeg(media_path: Path, sample_rate: int = 16000) -> np.ndarr
         "-",
     ]
     proc = subprocess.run(cmd, capture_output=True, check=True)
-    return np.frombuffer(proc.stdout, dtype=np.float32).copy()
+    arr = np.frombuffer(proc.stdout, dtype=np.float32).copy()
+    if arr.size > 0:
+        rms = float(np.sqrt(np.mean(arr * arr)))
+        if 0.0 < rms < 0.01:
+            scale = min(40.0, 0.05 / (rms + 1e-9))
+            arr = np.clip(arr * scale, -1.0, 1.0).astype(np.float32)
+    return arr
 
 
 def _collect_media(audio_dir: Path, extra_media: list[Path]) -> list[Path]:
@@ -116,6 +122,7 @@ def main():
     parser.add_argument("--compute-type", type=str, default="auto", help="int8_float16, float16, int8, or auto")
     parser.add_argument("--batch-size", type=int, default=8, help="Batched inference batch size on CUDA")
     parser.add_argument("--beam-size", type=int, default=2, help="Beam size (2 avoids WDDM VRAM spillover on 8GB GPUs)")
+    parser.add_argument("--language", type=str, default="en", help="Spoken language code or 'auto'")
     parser.add_argument("--hf-home", type=str, default=r"E:\.cache_amsc5720_gpu\hf", help="HF cache dir")
     parser.add_argument("--overwrite", action="store_true", help="Re-transcribe even if output .md exists")
     args = parser.parse_args()
@@ -184,20 +191,25 @@ def main():
         dur_hint = round(len(audio_arr) / 16000.0, 1)
         print(f"[DECODED] {out_md.name} audio_sec={dur_hint}s", flush=True)
 
+        lang_arg = None if args.language == "auto" else args.language
         if batched is not None:
             segments, info = batched.transcribe(
                 audio_arr,
                 batch_size=args.batch_size,
                 beam_size=args.beam_size,
+                language=lang_arg,
                 initial_prompt=AMSC5720_DOMAIN_PROMPT,
                 vad_filter=True,
+                condition_on_previous_text=False,
             )
         else:
             segments, info = model.transcribe(
                 audio_arr,
                 beam_size=args.beam_size,
+                language=lang_arg,
                 initial_prompt=AMSC5720_DOMAIN_PROMPT,
                 vad_filter=True,
+                condition_on_previous_text=False,
             )
 
         part_md = out_md.with_suffix(".part.md")
