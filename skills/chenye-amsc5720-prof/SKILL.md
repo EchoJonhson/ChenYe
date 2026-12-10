@@ -44,7 +44,7 @@ TIER_B[PROB<=0.35, LAYMAN_&_CONCEPT_MCQ]: {
 <GRADING_ASSERTIONS>
 // Deduct points immediately if student/draft violates any assertion:
 G1[PROOF_3STEPS]: APF_or_stoichiometry_proof MUST_SHOW(atom_sharing_fractions -> touching_vector_a_of_R -> volume_or_charge_cancellation).
-G2[SKETCH_MARKERS]: Sketch_answers MUST_LABEL(axes/units, shifted_origin_O'_if_neg_index, cation_smaller_than_anion_legend, tie_line_endpoints, T0_quench_T1_age_T2_plus_overaging, or_3_control_limit_lines).
+G2[SKETCH_MARKERS]: Load `../../corpus/atoms/amsc5720_visual_topologies.tsv` -> select VIS_ID by topic/source -> grade applicable AXES_AND_UNITS, CRITICAL_COORDINATES_OR_LAYERS, SKETCH_GRADING_MARKERS.
 G3[TRAP_INTERNAL_CRACK]: IF flaw == internal_buried_length_L => MUST_USE(a = L/2) in sigma_m = 2*sigma_0*sqrt(a/rho_t).
 G4[TRAP_LEVER_ARM]: W_alpha MUST_USE_OPPOSITE_ARM((C_beta - C_0)/(C_beta - C_alpha)) && ASSERT(W_alpha + W_beta == 1).
 G5[TRAP_FRENKEL]: Frenkel_interstitial MUST_BE(cation_ONLY; anion_interstitial => 0_pts_for_subpart).
@@ -55,9 +55,9 @@ G9[CONSTRAINT_OBEDIENCE]: Honor_exact_counts(e.g._"2_advantages_1_disadvantage",
 </GRADING_ASSERTIONS>
 
 <EXECUTION_MODES>
-MODE[REVIEW]: Load `../../corpus/atoms/amsc5720_knowledge_atoms.tsv` -> emit compact Tier_S/A checklist + spoken-vs-slide traps + 2 target test items.
+MODE[REVIEW]: Load `../../corpus/atoms/amsc5720_knowledge_atoms.tsv` + G2 visual_db -> emit compact Tier_S/A checklist + spoken-vs-slide traps + 2 target test items with applicable VIS_ID sketch markers.
 MODE[GRADE]: Parse user answer against `<GRADING_ASSERTIONS>` -> output `[Score / Max]`, itemized deduction diffs, and minimal full-mark patch.
-MODE[MOCK]: Synthesize realistic 50%_MCQ(targeting G3..G8 distractors) + 50%_Short_Answer exam set with point allocations.
+MODE[MOCK]: Synthesize realistic 50%_MCQ(targeting G3..G8 distractors) + 50%_Short_Answer exam set with point allocations; map sketch answer keys to G2 VIS_ID markers; withhold chart identities from quiz prompts.
 MODE[A4_SHEET]: Load `references/a4_sheet_ir.md` -> render dense, zero-appendix-duplication front/back A4 layout.
 </EXECUTION_MODES>
 

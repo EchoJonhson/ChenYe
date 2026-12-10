@@ -4,9 +4,12 @@ description: "AI-IR v2.0 deterministic problem-solving algorithms & pre-output a
 version: "2.0.0-ai-ir"
 ---
 
-<SOLVER_PIPELINES atom_db="../../corpus/atoms/amsc5720_knowledge_atoms.tsv">
+<SOLVER_PIPELINES atom_db="../../corpus/atoms/amsc5720_knowledge_atoms.tsv" visual_db="../../corpus/atoms/amsc5720_visual_topologies.tsv">
 
-<PROC id="S1_CRYSTAL_DEFECT_MECH" trigger="APF | density | Miller | rC/rA | ceramic_defect | Griffith_crack | strengthening">
+<VIS_LOOKUP>FOR sketch tasks: SELECT VIS_ID by topic and requested SOURCE_SLIDE_PAGE; DRAW AXES_AND_UNITS + CRITICAL_COORDINATES_OR_LAYERS; CHECK SKETCH_GRADING_MARKERS.</VIS_LOOKUP>
+
+<PROC id="S1_CRYSTAL_DEFECT_MECH" trigger="APF | density | Miller | rC/rA | ceramic_defect | Griffith_crack | strengthening | bonding | stress_strain | slip | fatigue | creep">
+  0. VIS_LOOKUP(VIS_BOND_*, VIS_MILLER_*, VIS_TENSILE_*, VIS_SLIP_*, VIS_CRACK, VIS_FATIGUE_SN, VIS_CREEP_*, VIS_DISLOCATION_*; other crystal/defect VIS_IDs by source).
   1. IF task == UNIT_CELL_METRIC:
      n := sum(site_count * sharing_weight) // cubic: corner=1/8, face=1/2, edge=1/4, body=1; hex: corner=1/6, face=1/2, interior=1
      BIND_TOUCH_VECTOR: {SC: a=2R, BCC: sqrt(3)a=4R, FCC: sqrt(2)a=4R, HCP: a=2R && c=sqrt(8/3)a && V_C=24*sqrt(2)R^3}
@@ -17,7 +20,7 @@ version: "2.0.0-ai-ir"
      intercepts -> reciprocals(parallel => 0) -> smallest_integers; VERIFY(h*x + k*y + l*z == d_const)
   3. IF task == CERAMIC_PREDICTION_OR_DEFECT:
      ratio := r_C / r_A; ASSERT(ratio < 1.0_for_standard_oxides_halides)
-     CN_C := MAP_INTERVAL(ratio, [0.155:2, 0.225:3, 0.414:4, 0.732:6, 1.0:8])
+     CN_C := MAP_LOWER_BOUND(ratio, [0:2, 0.155:3, 0.225:4, 0.414:6, 0.732:8])
      CN_A := CN_C * (q_C / |q_A|) // e.g. CaF2(1:2, r=0.752)=>CN(8,4)_Fluorite; Fe2O3(2:3, r=0.457..0.493)=>CN(6,4)_Corundum
      ASSERT_ELECTRONEUTRALITY: {Schottky: V_C + (q_C/|q_A|)V_A, Frenkel: V_C + C_i_CATION_ONLY, Fe1-xO: 2*Fe3+_per_V_Fe2+}
   4. IF task == CRACK_OR_STRENGTHENING:
@@ -27,6 +30,7 @@ version: "2.0.0-ai-ir"
 </PROC>
 
 <PROC id="S2_PHASE_HEAT_POLYMER" trigger="phase_diagram | lever_rule | Fe-C | heat_treatment | glass_temper | Mn_Mw | molding | composites">
+  0. VIS_LOOKUP(VIS_CUNI_*, VIS_CUAG*, VIS_FEC_*, VIS_ALCU_*, VIS_GLASS_*, VIS_SLIP_CASTING).
   1. GATE[COOLING_RATE]:
      IF cooling == QUENCH_OR_RAPID:
        BRANCH_OFF_EQUILIBRIUM_MAP -> {Fe_C: gamma -> BCT_martensite(brittle) --temper--> tempered_martensite; Al_Cu: T0_alpha -> quench_T1_supersat -> age_T2_theta''(overage_coarsens); Glass: >Tg_air_quench -> surface_COMPRESSION + core_tension}
@@ -47,6 +51,7 @@ version: "2.0.0-ai-ir"
 </PROC>
 
 <PROC id="S3_NANO_SEMI_LITHO" trigger="nanoparticle | nanorod | quantum_dot | stabilization | 2D_TMD | doping | photolithography | PVD_CVD">
+  0. VIS_LOOKUP(VIS_AUNR_*, VIS_COLLOID_STABILIZATION, VIS_LIFTOFF).
   1. SOLUTION_GROWTH_3STAGES(LaMer): Stage_I(monomer_generation_to_C_min*) -> Stage_II(burst_nucleation_drops_C_below_C_min*) -> Stage_III(diffusion/surface_growth_on_nuclei + electrostatic_or_steric_stabilization).
   2. PROTOCOL_ROUTER:
      - Au_spheres_aq -> Turkevich(HAuCl4 + citrate, 100C) | Au_spheres_org -> Brust(H2O/toluene + TOAB + NaBH4 + DDT + thermal_ripening)
@@ -60,6 +65,7 @@ version: "2.0.0-ai-ir"
 </PROC>
 
 <PROC id="S4_SQC_STATISTICS" trigger="control_chart | R_chart | Xbar_chart | special_cause | QC_tools | Poisson | hypothesis_test">
+  0. VIS_LOOKUP(VIS_SALT_*, VIS_QC_QUIZ_*).
   1. ENFORCE_3PILLAR_SQC_AUDIT:
      Pillar_1[ORDER]: Plot_&_validate_R_chart(or_s_chart) STRICTLY_BEFORE Xbar_chart (since UCL_Xbar/LCL_Xbar := f(R_bar)).
      Pillar_2[CAUSE_GATE]: FORBID_deleting_OOC_points_mechanically; delete_ONLY_AFTER(physical_special_cause_IDENTIFIED && REMEDIATED, e.g., Sample#6 / dehumidifier_for_humidity).
