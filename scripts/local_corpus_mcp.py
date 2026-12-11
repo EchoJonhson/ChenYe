@@ -14,7 +14,7 @@ import unicodedata
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CACHE = Path(r"E:\.cache_amsc5720_gpu") if Path("E:/").is_dir() else ROOT / ".cache_gpu"
+CACHE = Path(os.environ["AMSC5720_CACHE_DIR"]) if os.environ.get("AMSC5720_CACHE_DIR") else ROOT / ".cache_gpu"
 MODEL = "BAAI/bge-m3"
 TOKEN = re.compile(r"[a-z0-9α-ω]+(?:[-_][a-z0-9α-ω]+)*'*|[\u3400-\u9fff]+")
 PAGE = re.compile(r"^##\s+Page\s+(\d+)\b", re.IGNORECASE)
@@ -261,7 +261,7 @@ def main():
         build(args.index_dir, args.use_dense)
         return
     if not (args.index_dir / "index.json").is_file():
-        parser.error(f"Missing index at {args.index_dir}; run --build first")
+        build(args.index_dir, args.use_dense)
     index = CorpusIndex(args.index_dir)
     if args.serve_mcp:
         serve(index)

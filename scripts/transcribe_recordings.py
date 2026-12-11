@@ -123,7 +123,7 @@ def main():
     parser.add_argument("--batch-size", type=int, default=8, help="Batched inference batch size on CUDA")
     parser.add_argument("--beam-size", type=int, default=2, help="Beam size (2 avoids WDDM VRAM spillover on 8GB GPUs)")
     parser.add_argument("--language", type=str, default="en", help="Spoken language code or 'auto'")
-    parser.add_argument("--hf-home", type=str, default=r"E:\.cache_amsc5720_gpu\hf", help="HF cache dir")
+    parser.add_argument("--hf-home", type=str, default=str(Path(__file__).resolve().parents[1] / ".cache_gpu" / "hf"), help="HF cache dir")
     parser.add_argument("--overwrite", action="store_true", help="Re-transcribe even if output .md exists")
     args = parser.parse_args()
 

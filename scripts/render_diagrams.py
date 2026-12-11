@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
 Render Stage 2 diagram-heavy PDF pages from AMSC5720 EN slides & Homeworks
-into E:\\.cache_amsc5720_gpu\\rendered_pages at 200 DPI, plus extract
+into a local cache directory at 200 DPI, plus extract
 page text & vector drawing hints for multimodal / Codex topology extraction.
 """
 
 import argparse
 import json
+import os
 from pathlib import Path
 import pymupdf as fitz  # PyMuPDF
 
@@ -35,12 +36,12 @@ def main():
     parser.add_argument(
         "--docs-dir",
         type=Path,
-        default=Path(r"F:\AMS_information\AMSC5720_Advanced Materials Synthesis"),
+        default=Path(os.environ.get("AMSC5720_DOCS_DIR", ".")),
     )
     parser.add_argument(
         "--out-dir",
         type=Path,
-        default=Path(r"E:\.cache_amsc5720_gpu\rendered_pages"),
+        default=Path(__file__).resolve().parents[1] / ".cache_gpu" / "rendered_pages",
     )
     parser.add_argument("--dpi", type=int, default=200)
     args = parser.parse_args()

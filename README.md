@@ -16,16 +16,21 @@
 | **Behavioral Ratchet** | [`scripts/run_ratchet.py`](scripts/run_ratchet.py) | Darwin v3.0 optimization over `eval/train.jsonl` (15) & `eval/val.jsonl` (10); sealed `eval/holdout.jsonl` (14) achieved **97.9286 / 100** (`TRAPS: 0`, `SLOP: 0`) — see [`FIDELITY.md`](FIDELITY.md) |
 | **Gate & Install** | [`scripts/verify_gates.py`](scripts/verify_gates.py), [`scripts/install_skills.py`](scripts/install_skills.py) | Deterministic `GATE_0..GATE_5` verification and multi-agent deployment |
 
-## Quick Start
+## Quick Start (Any New Machine — Windows / macOS / Linux)
 
 ```bash
-# 1. Install the 3 AI-IR skills + relative atom banks into ~/.gemini/config, ~/.agents, ~/.claude
+# 1. Clone the repository
+git clone https://github.com/EchoJonhson/ChenYe.git
+cd ChenYe
+
+# 2. One-command install: deploys all 3 AI-IR skills, atom banks, full raw transcripts/slides
+#    (15 Whisper transcripts + 14 legacy transcripts + 14 EN slides + exam scope),
+#    local_corpus_mcp.py, and builds the offline BM25 index into ~/.gemini/config, ~/.agents, ~/.claude
 python scripts/install_skills.py
 
-# 2. Rebuild & query the local hybrid corpus index (optional)
-python scripts/local_corpus_mcp.py --build
+# 3. Query the local corpus retriever from anywhere (auto-builds index if missing)
 python scripts/local_corpus_mcp.py --query "CTAB Au nanorod ascorbic acid" --top-k 4 --benchmark
 
-# 3. Verify all gates (when raw AMSC5720 binary folder is mounted)
+# 4. Verify all gates (GATE_1..GATE_5 run offline; set AMSC5720_DOCS_DIR to also check GATE_0 raw PDFs/audio)
 python scripts/verify_gates.py
 ```

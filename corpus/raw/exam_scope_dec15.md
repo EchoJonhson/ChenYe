@@ -1,0 +1,44 @@
+# AMSC5720 Final Exam Scope Map (Post-Dec 1 Revision)
+
+> Aligned with `skills/chenye-amsc5720-prof/references/spoken_cues.tsv` (`Dec 15, 2026 | 19:00-21:00 HKT | LSK_LT2 | 50% MCQ + 50% Short Answer`).
+
+- **00 Course Introduction**: Skip (not tested).
+- **01 Topic 0 Part 1**:
+  - **Core**: P38–40 ($E$–$r$ curve: depth $\to T_m$, curvature $\to E$, asymmetry $\to \alpha_l$; bonding-property contrast), P54–56 (APF & theoretical density $\rho$ 3-step derivations), P66–71 cubic only (`[uvw]`, `(hkl)` with origin shift, `{hkl}`).
+  - **Vocab/Scan**: P16–35 (English terms only), P73–78 (structures provided if asked).
+  - **Skip**: P3–4, P66–71 hexagonal 3-to-4 index conversion.
+- **02 Topic 0 Part 2**:
+  - **Core**: Full deck — point defects, vacancy Boltzmann equation, solid solutions, dislocations, interfacial & volume defects, and charge-neutrality foundation.
+- **03 Topics 0–1 Failure & Mechanical Properties of Metals**:
+  - **Core**: P29–33 (4 strengthening mechanisms + precipitation hardening $T$–$t$ sketch), P20–25 (Griffith crack $\sigma_m$ with internal $a = L/2$ when formula supplied; fatigue & creep concepts).
+  - **Vocab/Scan**: P2–10.
+  - **Skip**: P26.
+- **04 Topic 1 Metals Part II (Phase Diagrams & Processing)**:
+  - **Core**: P2–8 (phase, tie line, lever rule, microstructure evolution, invariant reactions), P10–12 (Fe-C diagram & austenite cooling products: pearlite vs BCT martensite vs tempered martensite), P18–22 (metal forming & casting with simple schemes).
+  - **Vocab/Scan**: P13–17 first half (ferrous carbon classification & stainless steel).
+  - **Skip**: P9 (Gibbs phase rule), P13–17 second half (nonferrous alloys).
+- **05 Topic 1 Ceramics Part I**:
+  - **Core**: P1–11 ($r_C/r_A$ structure prediction, Schottky / cation-only Frenkel / $\text{Fe}_{1-x}\text{O}$, glass annealing / tempering / glass-ceramics), P14 (biomedical ceramics: biocompatibility first).
+  - **Scan**: P12–13 (hydraulic vs nonhydraulic cement).
+  - **Skip**: P12–13 abrasive ceramics, linked video details.
+- **06 Topic 1 Ceramics Part II**:
+  - **Core**: P1–5 (diamond $sp^3$ vs graphite $sp^2$ vs carbon fiber bonding/properties/anisotropy; nanocarbons & commercial graphene limits).
+  - **Scan**: P6–7 (clay = aluminosilicate, easy to form; unit cell provided if asked).
+  - **Skip**: P6–7 clay-product fabrication process.
+- **07 & 08 Topic 1 Polymers and Composites** (`08` is the full deck):
+  - **Core**: P8–12 ($M_n, M_w, DP$ calculations; number vs weight fractions; use supplied within-bin means), P31–36 (thermoplastic cool-under-pressure vs thermoset hot-mold cure), P39–41 (matrix, dispersed phase, reinforcement geometry).
+  - **Vocab/Scan**: P7 (recognize representative polymers; no memorized drawing).
+  - **Skip**: P18–21 (polymer crystallinity), P23–24 (rough fracture/deformation impression only), video details.
+- **09 Topics 2–3 Nanomaterial Synthesis Part I**:
+  - **Core**: P4–11 (metal SPR redshift vs QD confinement blueshift; LaMer 3-stage nucleation/growth; no figure reproduction required), P13 (charge double-layer vs steric stabilization concepts).
+  - **Definition Only**: P19–25 (microemulsion, sol-gel definitions; skip process details).
+  - **Skip**: P12 (facet-control example), P13 specific stabilizer examples.
+- **10 Topics 2–3 Semiconductors, Photolithography, 4D Printing**:
+  - **Core**: P1–6 (Si n/p doping: VA donor vs IIIA acceptor, $E_f$ shift), P7–9 (photolithography sequence, positive vs negative PR, wavelength vs resolution qualitatively without memorizing Rayleigh equation), P10 (basic PVD vs CVD, VLS).
+  - **Definition Only**: P10 (sol-gel), P11–12 (4D printing concept).
+  - **Skip**: P10 glancing-angle PVD, P11–12 nanostructured coating examples.
+- **11 Topic 4 Statistical Quality Control (SQC)**:
+  - **Core**: P2–4 (starred concepts: common vs special cause, rational subgroups, control-chart purpose), P5–8 (salt-moisture case: $R$ chart first $\to$ investigate/remediate special cause $\to$ recompute limits $\to$ $\bar{X}$ chart & dual-chart verification).
+  - **Skip**: P9–12 (7 QC tools chart ID, probability distributions, hypothesis testing).
+- **12 Guest Lecture (2D TMDs & Energy/Battery Scale-Up)**:
+  - **Conceptual Tradeoffs Only**: 2D TMD top-down vs bottom-up & electrochemical $\text{Li}^+$ intercalation; $\text{WO}_3$ electrochromic vs $\text{VO}_2$ thermochromic; lab coin-cell vs roll-to-roll pilot scale-up & separator safety (electron-insulating, $\text{Li}^+$-conducting).
